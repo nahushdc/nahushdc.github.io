@@ -5,7 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: replace with your real domain once you pick one (needed for sitemap/RSS/canonical URLs)
-  site: 'https://example.com',
+  site: 'https://nahushdc.github.io',
   integrations: [sitemap()]
 });

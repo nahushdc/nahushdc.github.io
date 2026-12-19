@@ -14,7 +14,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 
-<BaseLayout title={`${article.data.title} — Nahush D C`} description={article.data.description}>
+<BaseLayout title={`${article.data.title} — Nahush Dc`} description={article.data.description}>
   <article>
     <h1>{article.data.title}</h1>
     <p><time>{article.data.publishDate.toDateString()}</time></p>
