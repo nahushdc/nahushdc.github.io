@@ -1,0 +1,47 @@
+<section class="dp" data-dp aria-label="Volunteer drop-off, shown as 100 volunteers">
+  <div class="seg" role="group" aria-label="Choose a moment">
+    <button type="button" data-keep="100" data-text="All 100 volunteers join a campaign" aria-pressed="true">Joined</button>
+    <button type="button" data-keep="25" data-text="Only about 25 make a second call on the manual dialer" aria-pressed="false">After first call</button>
+    <button type="button" data-keep="10" data-text="Only about 10 complete a 30-minute session" aria-pressed="false">30-minute session</button>
+  </div>
+  <div class="grid" aria-hidden="true">
+    {Array.from({ length: 100 }).map((_, i) => <i style={`--r:${(i * 37) % 100};--d:${((i * 53) % 100) * 6}ms`} />)}
+  </div>
+  <p class="read" data-read aria-live="polite">All 100 volunteers join a campaign</p>
+  <p class="note">The two drop-offs are separate measures: 75% leaving after the first call was seen on the manual dialer, and roughly 90% not finishing a 30-minute session was seen across volunteers.</p>
+</section>
+
+<style>
+  .dp { margin: 2rem 0; padding: 1.4rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--bg); }
+  .seg button {
+    border: 0; background: none; color: var(--fg-dim); cursor: pointer; border-radius: 999px;
+    padding: 0.4rem 0.9rem; font: 500 0.82rem var(--font-sans); transition: background 0.15s, color 0.15s;
+  }
+  .seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+  .grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin: 1.3rem 0 1rem; max-width: 460px; }
+  .grid i {
+    aspect-ratio: 1; border-radius: 50%; background: var(--accent);
+    transition: opacity 0.5s ease var(--d), transform 0.5s ease var(--d), background 0.5s ease var(--d);
+  }
+  .grid i.out { background: var(--border-strong); opacity: 0.35; transform: scale(0.6); }
+  .read { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--fg); }
+  .note { margin: 0.6rem 0 0; font-size: 0.8rem; }
+  @media (prefers-reduced-motion: reduce) { .grid i { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dp]').forEach((root) => {
+    const dots = root.querySelectorAll<HTMLElement>('.grid i');
+    const read = root.querySelector<HTMLElement>('[data-read]')!;
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-keep]');
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const keep = Number(b.dataset.keep);
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        dots.forEach((d) => d.classList.toggle('out', Number(d.style.getPropertyValue('--r')) >= keep));
+        read.textContent = b.dataset.text!;
+      })
+    );
+  });
+</script>

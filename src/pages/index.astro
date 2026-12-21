@@ -5,6 +5,15 @@ import { getCollection } from 'astro:content';
 const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
+
+const slope = 0.5774;
+const width = 1440;
+const rise = Math.round(width * slope);
+const field = [];
+for (let y = -rise; y <= 440; y += 46) {
+  field.push(`M0 ${y}L${width} ${y + rise}`);
+  field.push(`M0 ${y + rise}L${width} ${y}`);
+}
 ---
 
 <BaseLayout
@@ -12,11 +21,15 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
   description="Articles by Nahush Dc."
 >
   <div class="hero">
+    <svg class="hero-field" viewBox={`0 0 ${width} 440`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d={field.join('')} />
+    </svg>
     <h1 class="name">Nahush Dc</h1>
     <p class="tagline">
       A designer, a product manager, a product builder — just someone who loves
       building beautiful products.
     </p>
+    <p class="status"><span class="status-dot"></span>Currently building Wabii</p>
     <div class="button-row">
       <a class="btn secondary" href="https://www.linkedin.com/in/nahushdc/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a class="btn secondary" href="https://github.com/nahushdc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

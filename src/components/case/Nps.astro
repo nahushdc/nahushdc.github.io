@@ -1,0 +1,82 @@
+<section class="nps" data-nps aria-label="Volunteer NPS moved from minus 46 to plus 27">
+  <div class="head">
+    <div class="read"><span class="lab">NPS</span><span class="num" data-num>−46</span></div>
+    <div class="delta" data-delta>+73 points</div>
+    <button class="replay" type="button" data-replay>Replay</button>
+  </div>
+  <div class="scale">
+    <div class="line"></div>
+    <div class="zero"></div>
+    <div class="gain" data-gain style="left:27%;width:0%"></div>
+    <div class="dot before" style="left:27%"><span>Before −46</span></div>
+    <div class="dot after" data-dot style="left:27%"><span>After +27</span></div>
+  </div>
+  <div class="axis"><span>−100</span><span>−50</span><span>0</span><span>50</span><span>100</span></div>
+</section>
+
+<style>
+  .nps { margin: 2rem 0; padding: 1.4rem 1.4rem 1.2rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; }
+  .head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .read { display: flex; align-items: baseline; gap: 0.6rem; }
+  .lab { font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-dim); }
+  .num { font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .delta { font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); opacity: 0; transition: opacity 0.4s; }
+  .delta.on { opacity: 1; }
+  .replay {
+    margin-left: auto; background: none; border: 1px solid var(--border); color: var(--fg-dim); cursor: pointer;
+    border-radius: 999px; padding: 0.3rem 0.8rem; font: 0.75rem var(--font-mono); transition: border-color 0.15s, color 0.15s;
+  }
+  .replay:hover { border-color: var(--border-strong); color: var(--fg); }
+  .scale { position: relative; height: 4.2rem; margin: 0 0.6rem; }
+  .line { position: absolute; left: 0; right: 0; top: 1.6rem; height: 2px; background: var(--border-strong); }
+  .zero { position: absolute; left: 50%; top: 1.2rem; height: 10px; width: 2px; background: var(--fg-dim); }
+  .gain { position: absolute; top: 1.6rem; height: 4px; margin-top: -1px; background: var(--accent); transition: width 1.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dot { position: absolute; top: 1.6rem; width: 14px; height: 14px; margin: -6px 0 0 -7px; border-radius: 50%; }
+  .dot span { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-dim); }
+  .dot.before { border: 2px solid var(--fg-dim); background: var(--bg-alt); }
+  .dot.after { background: var(--accent); transition: left 1.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .dot.after span { color: var(--fg); top: -1.5rem; }
+  .axis { display: flex; justify-content: space-between; margin: 0 0.6rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-dim); }
+  @media (prefers-reduced-motion: reduce) { .gain, .dot.after, .delta { transition: none; } }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pos = (v: number) => (v + 100) / 2;
+  const sign = (v: number) => (v < 0 ? '−' : v > 0 ? '+' : '') + Math.abs(Math.round(v));
+  document.querySelectorAll<HTMLElement>('[data-nps]').forEach((root) => {
+    const num = root.querySelector<HTMLElement>('[data-num]')!;
+    const dot = root.querySelector<HTMLElement>('[data-dot]')!;
+    const gain = root.querySelector<HTMLElement>('[data-gain]')!;
+    const delta = root.querySelector<HTMLElement>('[data-delta]')!;
+    let raf = 0;
+    const set = (to: number, from: number) => {
+      dot.style.left = `${pos(to)}%`;
+      gain.style.width = `${pos(to) - pos(-46)}%`;
+      cancelAnimationFrame(raf);
+      if (reduce) { num.textContent = sign(to); return; }
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min((t - t0) / 1300, 1);
+        num.textContent = sign(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const play = () => {
+      delta.classList.remove('on');
+      dot.style.transition = 'none'; gain.style.transition = 'none';
+      dot.style.left = `${pos(-46)}%`; gain.style.width = '0%'; num.textContent = '−46';
+      void dot.offsetWidth;
+      dot.style.transition = ''; gain.style.transition = '';
+      setTimeout(() => { set(27, -46); delta.classList.add('on'); }, 60);
+    };
+    root.querySelector('[data-replay]')!.addEventListener('click', play);
+    if (reduce) { set(27, 27); delta.classList.add('on'); return; }
+    dot.style.left = `${pos(-46)}%`;
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(play, 300); }
+    }, { threshold: 0.6 });
+    io.observe(root);
+  });
+</script>

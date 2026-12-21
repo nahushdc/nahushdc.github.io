@@ -1,0 +1,98 @@
+---
+const items = [
+  {
+    tab: 'Login',
+    title: 'Simplifying login',
+    problem: 'Agent and admin apps shared one login screen, but their usernames worked differently. Agents saw a "username" field and often didn\u2019t know whether to type an email or something else.',
+    decision: 'Leave the shared login alone rather than relabel it "Username / Email" and confuse admins.',
+    shipped: ['Added contextual guidance to the registration email: first-time agents can generally use their registered email as their username.', 'Agent confusion went down without adding friction for administrators.'],
+  },
+  {
+    tab: 'Dashboard',
+    title: 'Redesigning the campaign dashboard',
+    problem: 'Volunteers saw campaigns they weren\u2019t part of, sometimes dozens or hundreds, in a dense table that was hard to scan.',
+    decision: 'Most volunteers joined fewer than three campaigns, so cards beat a table.',
+    shipped: ['Only campaigns assigned to the volunteer, plus campaigns open to all agents.', 'Distinct icons and colours for calling and texting campaigns.', 'Names, schedules and how many more people could be called or texted.', 'Clear active state, and for inactive campaigns the next joining time with its time zone.', 'Email notifications for availability were considered and deprioritised because of effort.'],
+  },
+  {
+    tab: 'Onboarding',
+    title: 'Campaign-specific onboarding',
+    problem: 'After joining, volunteers went straight to the calling screen. Managers trained them by hand on objectives, scripts, persuasion and what data to collect, which can\u2019t scale to thousands of volunteers.',
+    decision: 'Bring campaign preparation and training into the Agent CRM itself.',
+    shipped: ['Managers configure campaign objectives, well-formatted scripts and conversation guidance.', 'Campaign-specific survey questions and response options.', 'Tags, custom fields and reorderable script sections.', 'Volunteers can prepare for conversations without a separate training session.'],
+  },
+  {
+    tab: 'Workspace',
+    title: 'One integrated calling workspace',
+    problem: 'Volunteers juggled three tabs: the script, the calling app and an external CRM or Excel sheet, all while speaking to a supporter.',
+    decision: 'Bring the whole calling workflow into one screen, and ship predefined questions now rather than wait for branching scripts.',
+    shipped: ['Supporter profile, contact history and context.', 'Script and conversation guidance beside the call.', 'Survey questions, call dispositions, callback scheduling and notes.', 'Manager-configured questions connect to CRMs such as Blackboard, NGP VAN and Action Network.', 'Branching scripts were on the roadmap but missed the election cycle.'],
+  },
+  {
+    tab: 'Recognition',
+    title: 'Recognising volunteer contributions',
+    problem: 'Volunteers gave their own time, and the product barely acknowledged it.',
+    decision: 'End every session on a high note.',
+    shipped: ['A post-session thank-you with congratulations and a confetti celebration.', 'Encouragement to come back for another session.', 'A Hotjar feedback pop-up to hear about their experience.', 'Impact metrics such as supporters persuaded and donations raised needed more data work and stayed on the roadmap.'],
+  },
+];
+---
+
+<section class="sol" data-sol>
+  <div class="tabs" role="tablist" aria-label="Five changes to the Agent CRM">
+    {items.map((it, i) => (
+      <button class="tab" role="tab" type="button" id={`sol-tab-${i}`} aria-controls={`sol-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="letter">{String.fromCharCode(65 + i)}</span>{it.tab}
+      </button>
+    ))}
+  </div>
+  {items.map((it, i) => (
+    <div class="panel" role="tabpanel" id={`sol-panel-${i}`} aria-labelledby={`sol-tab-${i}`} hidden={i !== 0}>
+      <h4>{it.title}</h4>
+      <div class="row"><span class="k">Problem</span><p>{it.problem}</p></div>
+      <div class="row"><span class="k">Decision</span><p>{it.decision}</p></div>
+      <div class="row"><span class="k">What shipped</span><ul>{it.shipped.map((s) => <li>{s}</li>)}</ul></div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .sol { margin: 2rem 0; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .tab {
+    flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1rem;
+    background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer;
+    color: var(--fg-dim); font: 500 0.9rem var(--font-sans); transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected='true'] { color: var(--fg); border-bottom-color: var(--accent); }
+  .letter { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+  .panel { padding: 1.4rem; }
+  .panel[hidden] { display: none; }
+  h4 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--fg); }
+  .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.8rem; padding: 0.8rem 0; border-top: 1px solid var(--border); }
+  .k { font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-dim); padding-top: 0.2rem; }
+  .row p { margin: 0; font-size: 0.95rem; color: var(--fg); }
+  .row ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--fg); }
+  .row li { margin-bottom: 0.35rem; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; gap: 0.3rem; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sol]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const select = (n: number, focus = false) => {
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      panels.forEach((p, i) => { p.hidden = i !== n; });
+      if (focus) tabs[n].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+  });
+</script>

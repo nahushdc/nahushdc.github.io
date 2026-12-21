@@ -1,0 +1,75 @@
+<section class="ct" data-ct aria-label="Average actual calling time, before and after">
+  <div class="head">
+    <div class="seg" role="group" aria-label="Choose a version">
+      <button type="button" data-v="before" aria-pressed="true">Before</button>
+      <button type="button" data-v="after" aria-pressed="false">After</button>
+    </div>
+    <div class="read"><span class="num" data-num>3 min 30 s</span><span class="mult" data-mult></span></div>
+  </div>
+  <div class="track" role="img" aria-label="Bar showing minutes of actual calling out of 12">
+    <div class="fill" data-fill style="width:29.2%"></div>
+    <div class="ticks">{Array.from({ length: 12 }).map(() => <i />)}</div>
+  </div>
+  <div class="axis"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 min</span></div>
+  <p class="cap">Average actual calling time per volunteer session. Press <em>After</em>, or just scroll here.</p>
+</section>
+
+<style>
+  .ct { margin: 2rem 0; padding: 1.4rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--bg); }
+  .seg button {
+    border: 0; background: none; color: var(--fg-dim); cursor: pointer; border-radius: 999px;
+    padding: 0.4rem 1rem; font: 500 0.85rem var(--font-sans); transition: background 0.15s, color 0.15s;
+  }
+  .seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+  .read { display: flex; align-items: baseline; gap: 0.7rem; }
+  .num { font-size: 1.6rem; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .mult { font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); min-width: 3ch; }
+  .track { position: relative; height: 22px; margin-top: 1.2rem; border-radius: 6px; background: var(--raised); overflow: hidden; }
+  .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: 0.85; transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ticks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .ticks i { border-right: 2px solid var(--bg-alt); }
+  .axis { display: flex; justify-content: space-between; margin-top: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-dim); }
+  .cap { margin: 0.9rem 0 0; font-size: 0.85rem; }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SECS = { before: 210, after: 665 };
+  document.querySelectorAll<HTMLElement>('[data-ct]').forEach((root) => {
+    const num = root.querySelector<HTMLElement>('[data-num]')!;
+    const mult = root.querySelector<HTMLElement>('[data-mult]')!;
+    const fill = root.querySelector<HTMLElement>('[data-fill]')!;
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-v]');
+    let shown = SECS.before;
+    let raf = 0;
+    const text = (s: number) => {
+      const m = Math.floor(s / 60), r = Math.round(s % 60);
+      return r === 60 ? `${m + 1} min 0 s` : `${m} min ${r} s`;
+    };
+    const go = (v: 'before' | 'after') => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      const to = SECS[v];
+      fill.style.width = `${(to / 720) * 100}%`;
+      mult.textContent = v === 'after' ? '3.2×' : '';
+      cancelAnimationFrame(raf);
+      if (reduce) { shown = to; num.textContent = text(to); return; }
+      const from = shown, t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min((t - t0) / 900, 1);
+        shown = from + (to - from) * (1 - Math.pow(1 - p, 3));
+        num.textContent = text(shown);
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { touched = true; go(b.dataset.v as 'before' | 'after'); }));
+    let touched = false;
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(() => { if (!touched) go('after'); }, 500); }
+    }, { threshold: 0.6 });
+    io.observe(root);
+  });
+</script>

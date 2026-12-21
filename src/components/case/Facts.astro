@@ -1,0 +1,21 @@
+---
+const facts = [
+  ['Company', 'CallHub'],
+  ['Role', 'Product & Design Lead, founding team'],
+  ['Timeline', '2018–2020'],
+  ['Team', '4–6 engineers'],
+  ['Ownership', 'Customer discovery, product strategy, prioritisation, functional requirements, UX, design and product delivery'],
+];
+---
+
+<dl class="facts">
+  {facts.map(([k, v]) => <div class="f"><dt>{k}</dt><dd>{v}</dd></div>)}
+</dl>
+
+<style>
+  .facts { margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .f { background: var(--bg-alt); padding: 0.9rem 1rem; }
+  .f:last-child { grid-column: 1 / -1; }
+  dt { font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-dim); margin-bottom: 0.25rem; }
+  dd { margin: 0; font-size: 0.92rem; color: var(--fg); line-height: 1.4; }
+</style>

@@ -1,0 +1,108 @@
+---
+const items = [
+  {
+    to: 3.2, dec: 1, prefix: '', suffix: '×', accent: true,
+    title: 'Calling time',
+    sub: '3.5 min → 11 min 5 sec',
+    how: 'Average actual calling time per volunteer session. The baseline came from FullStory event tracking and funnels covering the journey from joining a campaign to leaving it. I then reviewed about 200 session recordings over a month or more.',
+  },
+  {
+    to: 73, dec: 0, prefix: '+', suffix: '', accent: true,
+    title: 'NPS improvement',
+    sub: '-46 → +27 points',
+    how: 'Volunteer Net Promoter Score from post-session surveys, before and after the redesign.',
+  },
+  {
+    to: 39, dec: 0, prefix: '', suffix: ' min', accent: false,
+    title: 'Average session duration',
+    sub: 'Selected high-volume accounts',
+    how: 'Overall session duration, not calling time. Account averages ranged from about 27 minutes to an hour, across several months of the 2020 election peak.',
+  },
+  {
+    to: 60, dec: 0, prefix: '', suffix: '%', accent: false,
+    title: 'Call volume coverage',
+    sub: 'Accounts analysed during peak election season',
+    how: 'The high-volume accounts behind the 39-minute figure together represented about 60% of all call volume.',
+  },
+];
+---
+
+<section class="metrics" data-metrics aria-label="Outcome metrics">
+  <h3 class="metrics-title">Updated outcome metrics</h3>
+  <div class="grid">
+    {items.map((m) => (
+      <div class="card">
+        <div class={`value ${m.accent ? 'accent' : ''}`}>
+          <span data-to={m.to} data-dec={m.dec} data-prefix={m.prefix} data-suffix={m.suffix}>{m.prefix}{m.to.toFixed(m.dec)}{m.suffix}</span>
+        </div>
+        <div class="title">{m.title}</div>
+        <div class="sub">{m.sub}</div>
+        <button class="how-btn" type="button" aria-expanded="false">How this was measured</button>
+        <p class="how" hidden>{m.how}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .metrics { margin: 2.5rem 0; }
+  .metrics-title { margin: 0 0 1rem; font-size: 1.15rem; color: var(--fg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.4rem 1.1rem;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .value { font-size: 2.6rem; font-weight: 600; line-height: 1.1; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .value.accent { color: var(--accent); }
+  .title { margin-top: 0.9rem; font-size: 1.15rem; font-weight: 600; color: var(--fg); }
+  .sub { margin-top: 0.35rem; font-size: 0.92rem; color: var(--fg-dim); }
+  .how-btn {
+    margin-top: 0.9rem; padding: 0; background: none; border: 0; cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-dim);
+    text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px;
+  }
+  .how-btn:hover { color: var(--fg); }
+  .how { margin: 0.7rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--fg-dim); }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (el: HTMLElement, v: number) => {
+    el.textContent = `${el.dataset.prefix}${v.toFixed(Number(el.dataset.dec))}${el.dataset.suffix}`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-metrics]').forEach((root) => {
+    const nums = root.querySelectorAll<HTMLElement>('[data-to]');
+    const run = () => {
+      nums.forEach((el) => {
+        const to = Number(el.dataset.to);
+        if (reduce) return fmt(el, to);
+        const t0 = performance.now();
+        const step = (t: number) => {
+          const p = Math.min((t - t0) / 1100, 1);
+          fmt(el, to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    if (!reduce) nums.forEach((el) => fmt(el, 0));
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+    }, { threshold: 0.35 });
+    io.observe(root);
+
+    root.querySelectorAll<HTMLButtonElement>('.how-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const note = btn.nextElementSibling as HTMLElement;
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        note.hidden = open;
+        btn.textContent = open ? 'How this was measured' : 'Hide';
+      });
+    });
+  });
+</script>

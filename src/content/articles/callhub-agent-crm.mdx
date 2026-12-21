@@ -1,0 +1,266 @@
+---
+title: "From a basic dialer to a calling experience volunteers wanted to return to"
+description: "How I transformed CallHub's Agent CRM, increased average calling time by 3.2× and improved volunteer NPS by 73 points."
+publishDate: 2026-12-21
+---
+
+import Facts from '../../components/case/Facts.astro';
+import Metrics from '../../components/case/Metrics.astro';
+import Dropoff from '../../components/case/Dropoff.astro';
+import Solutions from '../../components/case/Solutions.astro';
+import Phases from '../../components/case/Phases.astro';
+import CallingTime from '../../components/case/CallingTime.astro';
+import Nps from '../../components/case/Nps.astro';
+import Callout from '../../components/case/Callout.astro';
+
+**How I transformed CallHub's Agent CRM, increased average calling time by 3.2× and improved volunteer NPS by 73 points.**
+
+<Facts />
+
+<Metrics />
+
+## The challenge
+
+### Volunteers wanted to contribute. Our product was getting in their way.
+
+CallHub was a communication platform used by political campaigns, nonprofits, advocacy organisations and unions to mobilise supporters, raise funds and engage voters.
+
+Its Agent CRM enabled volunteers and paid agents to call voters, supporters and potential donors.
+
+However, the product was primarily designed as a basic calling tool. It didn't adequately support the complete workflow required to run a campaign.
+
+This was a significant problem because approximately 90% of our users were volunteers.
+
+Unlike professional agents, volunteers weren't necessarily familiar with calling software. Many had limited time, little training and varying levels of technical experience.
+
+Our research revealed that approximately 90% of volunteers didn't complete a 30-minute calling session. Many dropped off after their first call because they struggled to understand how to move to the next contact.
+
+The problem wasn't a lack of willingness to contribute. It was the experience we were giving them.
+
+<Dropoff />
+
+### Three fundamental problems
+
+**1. Fundamental usability friction**
+
+Volunteers struggled to log in, find their campaigns and navigate the calling experience. Even getting started could be frustrating.
+
+**2. A fragmented campaign workflow**
+
+Volunteers had to manage three separate interfaces:
+
+- One tab for campaign scripts and instructions.
+- One tab for making calls through CallHub.
+- Another CRM or Excel sheet for recording answers and supporter information.
+
+Switching between these tools while speaking to supporters made the experience unnecessarily complicated.
+
+**3. Campaign onboarding depended on manual training**
+
+Campaign managers had to train volunteers on campaign objectives, conversation scripts, persuasion techniques and data collection.
+
+During election cycles and large fundraising campaigns, thousands of volunteers could be brought in within a short period. Training everyone individually wasn't practical.
+
+Some volunteers were effectively thrown into the calling application without knowing how to use it.
+
+## 1. Discovery: Understanding the problem through customer evidence
+
+I began collecting user feedback and behavioural data around mid-2018.
+
+Initially, the objective was broader product usability improvement. We weren't necessarily investigating one predetermined problem.
+
+### Research approach
+
+I combined quantitative product analytics with qualitative customer research.
+
+**Behavioural analytics**
+
+- Instrumented user journeys and events in FullStory.
+- Created funnels tracking volunteers from joining a campaign to leaving it.
+- Analysed where users dropped off.
+- Segmented volunteer and paid-agent behaviour.
+- Reviewed session recordings to understand actual user behaviour.
+
+**Customer research**
+
+- Spoke to approximately 10 campaign managers.
+- Interviewed approximately 30–40 volunteers.
+- Spoke to approximately 10 paid agents.
+- Collected post-calling-session surveys and experience ratings.
+- Regularly contacted agents who gave poor ratings to understand their problems.
+
+The initial research and problem identification took approximately two months during the non-peak season.
+
+### What we discovered
+
+Around 75% of users dropped off after their first call when using the manual dialer.
+
+This was particularly important because the manual dialer was used in more than 70% of campaigns and was essential for fundraising and higher-value persuasion.
+
+Unlike automated calling, these conversations required volunteers to understand the supporter's background and motivations before making a personalised ask.
+
+The existing product wasn't supporting that workflow effectively.
+
+### Building the business case
+
+CallHub charged customers based on communication usage, including calling minutes.
+
+This meant that improving volunteer participation wasn't just a usability opportunity. It could increase the amount of billable calling activity generated through the platform.
+
+I used the accumulated research and analytics to make the case for improving the Agent CRM experience as a business growth opportunity.
+
+## 2. Product strategy: Fix the fundamentals before adding sophistication
+
+I prioritised the initiative in three stages.
+
+**Priority 1: Remove fundamental friction.** Make it possible for a volunteer to go from receiving an invitation to joining a campaign and completing calls without getting stuck.
+
+**Priority 2: Make campaign participation easier.** Bring campaign scripts, instructions, questions and response capture into the product. Reduce the need for volunteers to switch between multiple tools.
+
+**Priority 3: Improve volunteer engagement.** Recognise volunteers' contributions and create a more positive experience that encouraged them to participate again.
+
+This sequencing ensured that we addressed the core usability problems before introducing more advanced capabilities.
+
+## 3. The solution
+
+We progressively transformed the Agent CRM through multiple releases. Pick a change below to see the problem, the decision and what shipped.
+
+<Solutions />
+
+## 4. Execution: Leading the product from research to release
+
+I led the initiative independently, working with approximately 4–6 engineers and collaborating with company leadership.
+
+My responsibilities included:
+
+- Customer discovery and research.
+- Identifying and defining product problems.
+- Product direction and prioritisation.
+- Defining functional requirements and feature behaviour.
+- User experience and interaction design.
+- Working with engineering through implementation.
+- Reviewing the evolving experience and gathering user feedback.
+
+Engineering handled implementation, QA and release execution.
+
+### Phased delivery
+
+Rather than attempting to redesign everything simultaneously, we shipped improvements progressively.
+
+<Phases />
+
+### Continuous validation
+
+I regularly identified dissatisfied agents through feedback ratings and contacted them to participate in moderated usability testing.
+
+During these sessions, I walked them through the latest version of CallHub and investigated:
+
+- Whether the new experience addressed their original problems.
+- Where they were still getting stuck.
+- Which workflows felt easier.
+- What gaps remained.
+
+I used these learnings to improve subsequent releases.
+
+## 5. Results: Better experiences, longer calling sessions
+
+The redesign produced improvements across both user satisfaction and engagement.
+
+### 73-point improvement in volunteer NPS
+
+Our post-session surveys showed an improvement in volunteer Net Promoter Score, from -46 to +27. This represented a 73-point increase.
+
+It was an important indicator that volunteers' perception of the product had improved.
+
+<Nps />
+
+### 3.2× increase in average actual calling time
+
+The original baseline was established using FullStory event tracking and funnels that measured the volunteer journey from joining a campaign to leaving it.
+
+For the subsequent analysis, I reviewed approximately 200 volunteer session recordings over roughly a month or longer, periodically examining session behaviour and calling duration.
+
+The result indicated that volunteers were spending considerably more time on actual calls.
+
+<CallingTime />
+
+### 39-minute average overall session duration
+
+During the peak of the 2020 election campaign, I examined customer account analytics across selected high-volume accounts.
+
+- These accounts collectively represented approximately 60% of call volume.
+- The analysis covered several months during the peak campaign period.
+- Average session duration across these accounts was approximately 39 minutes.
+- Account-level averages ranged from approximately 27 minutes to one hour.
+
+This indicated that volunteers were increasingly able to participate in longer calling sessions rather than abandoning the workflow after their first or second call.
+
+<Callout>
+**Measurement note:** The 39-minute figure represents overall session duration, while the 3.5-to-11-minute comparison represents actual calling time. These are different metrics.
+</Callout>
+
+### Business impact: More billable calling activity
+
+CallHub operated on a usage-based pricing model, charging customers based on communication minutes.
+
+The increase in average actual calling time meant more billable calling minutes were being generated through volunteer activity.
+
+This created a direct business benefit from improving the volunteer experience.
+
+CallHub's revenue was highly seasonal and depended on campaign volumes and election cycles. Therefore, I wouldn't attribute a precise 3× company revenue increase to this redesign.
+
+The defensible conclusion is that the product improvements increased volunteer calling engagement and the amount of billable calling activity generated per session.
+
+### Repeat participation
+
+Campaign managers also reported that volunteers were returning for more sessions during the peak political season.
+
+One observation came from a campaign involving approximately 10,000 agents.
+
+However, this repeat-engagement improvement may also have been influenced by the subsequent mobile app launch, which made participation more flexible. I therefore wouldn't attribute this outcome solely to the Agent CRM redesign.
+
+## 6. What I learned
+
+**1. Usability can be a business growth problem.**
+
+We initially looked at the Agent CRM as a usability challenge. Research revealed that volunteers struggling with the product directly affected the amount of calling activity customers could generate.
+
+Improving the experience wasn't just about making screens easier to use. It was about helping customers get more value from the platform.
+
+**2. Design the complete workflow, not individual features.**
+
+The biggest problems weren't always within the calling interface itself. They existed between the script, calling application and external CRM.
+
+The most meaningful improvement came from understanding the complete volunteer workflow and bringing those activities together.
+
+**3. Self-service experiences are essential for products with distributed users.**
+
+Campaign managers couldn't personally train thousands of volunteers.
+
+The product had to provide enough context and guidance for people to participate independently.
+
+**4. Prioritisation means making difficult trade-offs.**
+
+We had several capabilities on the roadmap, including branching scripts and richer volunteer impact metrics.
+
+But we had to deliver a useful experience within election timelines and engineering constraints.
+
+We prioritised the core workflow over more sophisticated features.
+
+**5. Customer feedback should influence the entire product lifecycle.**
+
+Research wasn't a one-time discovery exercise.
+
+We continued speaking to users, reviewing session recordings and testing new releases with dissatisfied agents.
+
+That feedback loop helped us progressively improve the product.
+
+## Closing
+
+The Agent CRM started as a basic calling tool that expected volunteers to figure out much of the campaign workflow themselves.
+
+Through customer research, product strategy and iterative delivery, I helped transform it into an integrated workspace where volunteers could understand campaigns, prepare for conversations, make calls and record supporter information without constantly switching between tools.
+
+The biggest lesson was that improving the product wasn't simply about helping volunteers make calls more easily.
+
+It was about making it possible for more people to participate meaningfully in campaigns and helping customers generate more value from every calling session.
